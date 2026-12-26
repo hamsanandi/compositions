@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಗೋಕರ್ಣ ಕೌತುವ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;600;700&family=Noto+Serif+Kannada:wght@400;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--border:#d4c5a9;--border-light:#c0aa88;--gold:#8b5e1a;--gold-light:#6b4510;--gold-dim:#a0783a;--swara:#1a1208;--sahitya:#1a4a30;--section-bg:#fdf9f3;--header-bg:#f5ede0;--beat-label:#8a7055;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--swara);font-family:'Noto Sans Kannada',sans-serif;padding:2rem 1rem 4rem;}
+  .title-block{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);position:relative;}
+  .title-block::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:140px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .raga-label{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:0.6rem;}
+  .title-kn{font-family:'Noto Serif Kannada',serif;font-size:1.8rem;color:var(--gold-light);font-weight:600;margin-bottom:0.3rem;}
+  .title-sub{font-size:0.8rem;color:var(--beat-label);margin-bottom:0.5rem;}
+  .raga-chain{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:0.4rem;font-size:0.68rem;font-family:'Cinzel',serif;letter-spacing:0.04em;}
+  .rc{padding:0.18rem 0.65rem;background:var(--header-bg);border:1px solid var(--border);color:var(--gold-dim);}
+  .rc+.rc{border-left:none;}
+  .rc:first-child{border-radius:3px 0 0 3px;}
+  .rc:last-child{border-radius:0 3px 3px 0;}
+  .rc-arr{padding:0.18rem 0.25rem;background:var(--header-bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--border-light);}
+  .scales-block{margin-bottom:2rem;padding:0.9rem 1.2rem;border:1px solid var(--border);background:var(--section-bg);}
+  .scale-row{font-size:0.78rem;line-height:2.2;margin-bottom:0.1rem;}
+  .scale-lbl{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--gold-dim);text-transform:uppercase;margin-right:0.5rem;}
+  .sahitya-block{margin-bottom:2rem;padding:1rem 1.25rem;border:1px solid var(--border);border-left:3px solid var(--gold-dim);background:var(--section-bg);}
+  .sahitya-title{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.28em;color:var(--gold);text-transform:uppercase;margin-bottom:0.7rem;}
+  .sah-line{font-family:'Noto Serif Kannada',serif;font-size:0.85rem;line-height:2.1;color:var(--swara);}
+  .section{margin-bottom:2rem;}
+  .section-header{padding:0.5rem 0.75rem;background:var(--header-bg);border-left:3px solid var(--gold);margin-bottom:0;display:flex;align-items:baseline;gap:0.7rem;flex-wrap:wrap;}
+  .sh-en{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;}
+  .sh-kn{font-family:'Noto Sans Kannada',sans-serif;font-size:0.8rem;color:var(--gold-dim);}
+  .sh-raga{font-family:'Noto Serif Kannada',serif;font-size:0.73rem;color:var(--beat-label);}
+  .sh-note{font-size:0.6rem;font-family:'Cinzel',serif;letter-spacing:0.1em;color:var(--beat-label);font-style:italic;}
+  .cs-label{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.18em;color:var(--gold-dim);padding:0.2rem 0.75rem;background:#f8f2e8;border-left:3px solid var(--border-light);border-bottom:1px solid var(--border);}
+  .varna-table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--section-bg);border:1px solid var(--border);}
+  .tala-group th{font-family:'Noto Sans Kannada',sans-serif;font-size:0.7rem;font-weight:600;color:var(--gold);text-align:center;padding:0.3rem 0.2rem;background:#e8d8b8;border:1px solid var(--border-light);}
+  .akshar-header th{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.08em;color:var(--beat-label);text-align:center;padding:0.25rem 0.2rem 0.35rem;border:1px solid var(--border);background:#ede0cc;width:12.5%;}
+  .varna-table td{border:1px solid var(--border);padding:0.45rem 0.3rem;vertical-align:top;width:12.5%;}
+  .sw{font-family:'Noto Sans Kannada',sans-serif;font-size:0.82rem;color:var(--swara);display:block;line-height:1.3;padding-top:0.8em;padding-bottom:0.55em;}
+  .jt{font-family:'Noto Sans Kannada',sans-serif;font-size:0.78rem;color:#6a3a9a;display:block;line-height:1.5;margin-top:0.2rem;padding-top:0.2rem;border-top:1px dashed #c0a8e0;}
+  .sa{font-family:'Noto Serif Kannada',serif;font-size:0.8rem;color:var(--sahitya);display:block;line-height:1.5;margin-top:0.3rem;padding-top:0.3rem;border-top:1px dashed #a8ccb8;}
+  .t{color:#cc0000;display:inline-block;position:relative;}
+  .t::before{content:'•';position:absolute;top:-0.82em;left:50%;transform:translateX(-50%);font-size:0.5em;line-height:1;color:#cc0000;}
+  .m{color:#007700;display:inline-block;position:relative;}
+  .m::after{content:'•';position:absolute;bottom:-0.6em;left:50%;transform:translateX(-50%);font-size:0.5em;line-height:1;color:#007700;}
+  .avarta-div td{height:4px;background:linear-gradient(90deg,var(--border),var(--border-light),var(--border));padding:0;border:none;}
+  .legend{display:flex;gap:1.2rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap;align-items:center;}
+  .legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.7rem;color:var(--beat-label);}
+  .legend-dot{width:8px;height:8px;border-radius:50%;}
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="raga-label">ಗೋಕರ್ಣ ಕೌತುವ &nbsp;·&nbsp; Gokarṇa Kautuva &nbsp;·&nbsp; Khaṇḍa Cāpu / Ādi Tāḷa</div>
+  <div class="title-kn">ಗೋಕರ್ಣ ಕೌತುವ</div>
+  <div class="title-sub">ರಾಗಮಾಲಿಕೆ &nbsp;|&nbsp; ಖಂಡ ಚಾಪು ತಾಳ / ಆದಿತಾಳ (ಖಂಡ ನಡೆ)</div>
+  <div class="raga-chain"><span class="rc">ಕಾಂಭೋಜಿ · Kāmbhoji</span><span class="rc-arr">›</span><span class="rc">ಸುಚರಿತ್ರ · Sucharitra</span><span class="rc-arr">›</span><span class="rc">ಬಾಗೇಶ್ರೀ · Bāgēśrī</span><span class="rc-arr">›</span><span class="rc">ತಿಲಂಗ್ · Tilang</span></div>
+  <div class="title-sub">Performed at Layadhwani Dashaka Program (May 17th, 2025)</div>
+</div>
+
+<div class="scales-block">
+  <div class="scale-row"><span class="scale-lbl">ಕಾಂಭೋಜಿ · Kāmbhoji</span>(28ನೆಯ ಮೇಳ ಹರಿಕಾಂಭೋಜಿ ಜನ್ಯ · janya of 28th mēḷa Harikāmbhoji): S R₂ G₃ M₁ P D₂ S | S N₂ D₂ P M₁ G₃ R₂ S</div>
+  <div class="scale-row"><span class="scale-lbl">ಸುಚರಿತ್ರ · Sucharitra</span>(67ನೆಯ ಮೇಳ · 67th mēḷa): S R₃ G₃ M₂ P D₁ N₁ S | S N₁ D₁ P M₂ G₃ R₃ S</div>
+  <div class="scale-row"><span class="scale-lbl">ಬಾಗೇಶ್ರೀ · Bāgēśrī</span>: S R₂ G₂ M₁ P D₂ N₂ S | S N₂ D₂ P M₁ G₂ R₂ S</div>
+  <div class="scale-row"><span class="scale-lbl">ತಿಲಂಗ್ · Tilang</span>(ಮಿಶ್ರ · Mishra): S G₃ M₁ P N₃ S | S N₂ P M₁ G₃ S</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#1a1208"></div> Madhyasthayi</div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#cc0000"></div>&nbsp;
+    <span class="sw" style="display:inline-flex;gap:0.15rem;padding-top:0.6em;padding-bottom:0;font-size:0.82rem"><span class="t">ಸ</span><span class="t">ರಿ</span><span class="t">ಗ</span></span>&nbsp; Tarasthayi
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#007700"></div>&nbsp;
+    <span class="sw" style="display:inline-flex;gap:0.15rem;padding-top:0;padding-bottom:0.5em;font-size:0.82rem"><span class="m">ಗ</span><span class="m">ಪ</span><span class="m">ದ</span></span>&nbsp; Mandrasthayi
+  </div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1a4a30"></div> ಸಾಹಿತ್ಯ</div>
+</div>
+
+<div class="sahitya-block">
+  <div class="sahitya-title">ಶುದ್ಧ ಸಾಹಿತ್ಯ</div>
+  <div class="sah-line">ಅತ್ತ ಪಡುವಣ ಕಡಲ ಕರೆಯಲ್ಲಿ ಮೆರೆಯುತಿಹ ಐಸಿರಿಯ ಗೋಕರ್ಣದೋಳ್ |</div>
+  <div class="sah-line">ಹತ್ತು ತಲೆ ರಾವಣನು ತಂದಾತ್ಮಲಿಂಗದಾ ಚರಿತೆ ಚಂದದಿ ಪೇಳುವೆ ‖ ಪಲ್ಲವಿ ‖</div>
+  <div class="sah-line">ಒಮ್ಮೆ ಕೈಕಸಿ ಮಾತೆ ಪೂಜೆಗೈದಿರೆ ಮರಳ ಲಿಂಗವನು ಕಡಲು ಸೆಳೆಯೆ |</div>
+  <div class="sah-line">ಒಮ್ಮನದಲೇ ವಚನವಿತ್ತ ಸುತ ಲಂಕೇಶ ಶಿವನಾತ್ಮಲಿಂಗ ತಹೆನು ‖ ಅನುಪಲ್ಲವಿ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ಮಾತೆಗಿತ್ತಿಹ ಭಾಷೆ ಈಡೇರಿಸಲು ಶಿವನ ವಾಸ ಕೈಲಾಸ ಗಿರಿಗೆ |</div>
+  <div class="sah-line">ತೆರಳಿ ದಶಶಿರ ತಾನು ಹರನ ಕುರಿತಾಗಿ ಭೀಕರದ ತಪವನು ಮಾಡುತ ‖</div>
+  <div class="sah-line">ಈಡಾರೆ ನಗೆ ಎಂಬ ಹೆಮ್ಮೆಯಲಿ ಇಪ್ಪತ್ತು ತೋಳಿನಲಿ ಪರ್ವತವನು |</div>
+  <div class="sah-line">ಎತ್ತ ಹೊರಡಲು ಗಿರಿಜೆ ಭಯದಿ ತಬ್ಬಲು ಶರ್ವ ಉಂಗುಷ್ಟವನ್ನೊತ್ತಿದ ‖ ಚರಣ ೧ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ಪರಶಿವನ ಮನವೊಲಿಸೆ ಭಕ್ತಿಯೇ ಸೊಗವೆಂದು ದೇಹವೀಣೆಯ ನುಡಿಸುತ |</div>
+  <div class="sah-line">ಗಿರಿಯೊಡೆಯನಾ ಮಹಿಮೆಗಳ ಪಾಡಿರಲು ರುದ್ರ ಶಾಂತವಾದನು ಮನದಲಿ ‖</div>
+  <div class="sah-line">ಕರುಣೆಯ ಕಡಲವನು ರಾವಣನು ಬೇಡಿದಾ ಆತ್ಮಲಿಂಗವ ನೀಡುತ |</div>
+  <div class="sah-line">ಮರುಳುಹೋಗದಿರಯ್ಯ! ನೆಲದಲ್ಲಿ ಇಟ್ಟರಿದು ಮತ್ತಿನ್ನು ದೊರೆಯದೆನುತ ‖ ಚರಣ ೨ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ರವಿ ಮುಳುಗುತಿರೆ ಸಂಜೆ ಗಣಪತಿಯು ವಟುವೇಷ ಧರಿಸಿ ಬಂದಿರೆ ದಶಮುಖ ಅವನೊಡನೆ |</div>
+  <div class="sah-line">ಸವಿ ನುಡಿದು ಅರ್ಘ್ಯವನ್ನೀವವರೆಗೂ ಆತ್ಮಲಿಂಗವನು ಹಿಡಿದೆರೆನಲು - ಬಾಲ |</div>
+  <div class="sah-line">ನವಮೂರು ಬಾರಿ ಕರೆಯಲು ಬಾರದಿರೆ ಅದನು ಕೆಳಗಡೆಯೆ ಇಟ್ಟು ತೆರಳಿರಲಾ ಕರಿಮುಖ |</div>
+  <div class="sah-line">ಭವನಾಶ ಶಂಕರನ ಇಂತು ಗೋಕರ್ಣದಲಿ ನೆಲೆಸಿ ಪೊರೆದಿಹ ನಮ್ಮನು! ಮಹಾಬಲನು ‖ ಚರಣ ೩ ‖</div>
+  <div style="height:0.5rem"></div>
+</div>
+
+<div class="sahitya-block">
+  <div class="sahitya-title">देवनागरी लिपि · Sahitya in Devanagari</div>
+  <div class="sah-line">अत्त पडुवण कडल करॆयल्लि मॆरॆयुतिह ऐसिरिय गोकर्णदोळ् |</div>
+  <div class="sah-line">हत्तु तलॆ रावणनु तंदात्मलिंगदा चरितॆ चंददि पेळुवॆ ‖ पल्लवि ‖</div>
+  <div class="sah-line">ऒम्मॆ कैकसि मातॆ पूजॆगैदिरॆ मरळ लिंगवनु कडलु सॆळॆयॆ |</div>
+  <div class="sah-line">ऒम्मनदलॆ वचनवित्त सुत लंकेश शिवनात्मलिंग तहॆनु ‖ अनुपल्लवि ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">मातॆगित्तिह भाषॆ ईडेरिसलु शिवन वास कैलास गिरिगॆ |</div>
+  <div class="sah-line">तॆरळि दशशिर तानु हरन कुरितागि भीकरद तपवनु माडुत ‖</div>
+  <div class="sah-line">ईडारॆ नगॆ ऎंब हॆम्मॆयलि इप्पत्तु तोळिनलि पर्वतवनु |</div>
+  <div class="sah-line">ऎत्त हॊरडलु गिरिजॆ भयदि तब्बलु शर्व उंगुष्टवन्नॊत्तिद ‖ चरण १ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">परशिवन मनवॊलिसॆ भक्तिये सॊगवॆंदु देहवीणॆय नुडिसुत |</div>
+  <div class="sah-line">गिरियॊडॆयना महिमॆगळ पाडिरलु रुद्र शांतवादनु मनदलि ‖</div>
+  <div class="sah-line">करुणॆय कडलवनु रावणनु बेडिदा आत्मलिंगव नीडुत |</div>
+  <div class="sah-line">मरुळुहोगदिरय्य! नॆलदल्लि इट्टरिदु मत्तिन्नु दॊरॆयदॆनुत ‖ चरण २ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">रवि मुळुगुतिरॆ संजॆ गणपतियु वटुवेष धरिसि बंदिरॆ दशमुख अवनॊडनॆ |</div>
+  <div class="sah-line">सवि नुडिदु अर्घ्यवन्नीववरॆगू आत्मलिंगवनु हिडिदॆरॆनलु – बाल |</div>
+  <div class="sah-line">नवमूरु बारि करॆयलु बारदिरॆ अदनु कॆळगडॆयॆ इट्टु तॆरळिरला करिमुख |</div>
+  <div class="sah-line">भवनाश शंकरन इंतु गोकर्णदलि नॆलॆसि पॊरॆदिह नम्मनु! महाबलनु ‖ चरण ३ ‖</div>
+</div>
+
+<div class="sahitya-block">
+  <div class="sahitya-title">Sahitya in Roman (ISO transliteration)</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">atta paḍuvaṇa kaḍala kareyalli mereyutiha aisiriya gōkarṇadōḷ |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">hattu tale rāvaṇanu taṃdātmaliṅgadā carite caṃdadi pēḷuve ‖ pallavi ‖</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">omme kaikasi māte pūjegaidire maraḷa liṅgavanu kaḍalu seḷeye |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">ommanadalē vacanavitta suta laṅkēśa śivanātmaliṅga tahenu ‖ anupallavi ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">mātegittiha bhāṣe īḍērisalu śivana vāsa kailāsa girige |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">teraḷi daśaśira tānu harana kuritāgi bhīkarada tapavanu māḍuta ‖</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">īḍāre nage eṃba hemmeyali ippattu tōḷinali parvatavanu |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">etta horaḍalu girije bhayadi tabbalu śarva uṅguṣṭavannottida ‖ caraṇa 1 ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">paraśivana manavolise bhaktiyē sogaveṃdu dēhavīṇeya nuḍisuta |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">giriyoḍeyanā mahimegaḷa pāḍiralu rudra śāṃtavādanu manadali ‖</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">karuṇeya kaḍalavanu rāvaṇanu bēḍidā ātmaliṅgava nīḍuta |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">maruḷuhōgadirayya! neladalli iṭṭaridu mattinnu doreyadenuta ‖ caraṇa 2 ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">ravi muḷugutire saṃje gaṇapatiyu vaṭuvēṣa dharisi baṃdire daśamukha avanoḍane |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">savi nuḍidu arghyavannīvavaregū ātmaliṅgavanu hiḍiderenalu – bāla |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">navamūru bāri kareyalu bāradire adanu keḷagaḍeye iṭṭu teraḷiralā karimukha |</div>
+  <div class="sah-line" style="font-family:'Noto Serif',Georgia,serif">bhavanāśa śaṅkarana iṃtu gōkarṇadali nelesi porediha nammanu! mahābalanu ‖ caraṇa 3 ‖</div>
+</div>
+
+<div class="sahitya-block" style="border-left-color:var(--beat-label)">
+  <div class="sahitya-title" style="color:var(--beat-label)">English Meaning</div>
+  <div class="sah-line" style="font-size:0.78rem;color:#4a3d2a;line-height:1.8;margin-bottom:0.5rem"><em>On the banks of the western sea, in the glorious city of Gokarna, I shall narrate the beautiful story of how the ten-headed Ravana brought the Atma Linga from Lord Shiva. Once, when Kaikasi, mother of Ravana, was worshipping a sand linga, the sea waves washed it away. Seeing this, Ravana promised his mother that he would bring Shiva's own Atma Linga for her worship.</em></div>
+  <div class="sah-line" style="font-size:0.78rem;color:#4a3d2a;line-height:1.8;margin-bottom:0.5rem"><em>To fulfill the vow made to his mother, ten-headed Ravana went to Mount Kailash and performed severe penance facing Lord Shiva. Overconfident in his strength, he attempted to lift Mount Kailash with his twenty arms. As the mountain shuddered, Goddess Parvati embraced Shiva in fear; Lord Shiva then pressed the mountain down with his big toe.</em></div>
+  <div class="sah-line" style="font-size:0.78rem;color:#4a3d2a;line-height:1.8;margin-bottom:0.5rem"><em>Realizing that devotion alone pleases Lord Shiva, Ravana plucked his own body like a veena and sang praises of the Lord of Mount Kailash. Touched by his devotion, Rudra softened in his heart. The ocean of mercy, Shiva granted the requested Atma Linga to Ravana, warning him: "Do not be foolish; if you place it on the ground anywhere, it will stay fixed forever and cannot be retrieved."</em></div>
+  <div class="sah-line" style="font-size:0.78rem;color:#4a3d2a;line-height:1.8;margin-bottom:0.5rem"><em>At sunset, Lord Ganesha appeared disguised as a young celibate student (Vatu). Ravana spoke kindly to him and asked him to hold the Atma Linga until he completed his evening Arghya worship. Ganesha agreed but warned that he would call out three times, and if Ravana did not return, he would set it down. After calling out three times without response, the elephant-faced Lord placed the Linga on the ground and departed. Thus Shiva became established at Gokarna as Mahabaleshwara, protecting us all.</em></div>
+  
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="sh-en">Pallavi</span><span class="sh-kn">ಪಲ್ಲವಿ</span>
+    <span class="sh-raga">ರಾಗ ಕಾಂಭೋಜಿ · Rāga Kāmbhoji</span>
+  </div>
+  <table class="varna-table">
+    <thead>
+      <tr class="tala-group"><th colspan="4">ಲಘು</th><th colspan="2">ದ್ರುತ 1</th><th colspan="2">ದ್ರುತ 2</th></tr>
+      <tr class="akshar-header"><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="sw">ದಾದಪಪ</span><span class="sa">ಅತ್ತ ಪಡು</span></td><td><span class="sw">ಮಗ ರಿರಿರಿ</span><span class="sa">ವಣ ಕಡಲ</span></td><td><span class="sw">ಸ <span class="m">ನಿ</span> <span class="m">ಪಾ</span><span class="m">ದ</span></span><span class="sa">ಕರೆಯಲ್ಲಿ</span></td><td><span class="sw">ಸ ಸ ಸ ಸ ಸ</span><span class="sa">ಮೆರೆಯುತಿಹ</span></td><td><span class="sw">ಸಾ ರಿ ರಿ ರಿ</span><span class="sa">ಐಸಿರಿಯ</span></td><td><span class="sw">ರೀ ಮಾಗ</span><span class="sa">ಗೋಕರ್ಣ</span></td><td><span class="sw">ಸಾ , , , ,</span><span class="sa">ದೋ ..</span></td><td><span class="sw">, , ,</span><span class="sa">.. ಳ್</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ಸಾರಿಗಮ</span><span class="sa">ಹತ್ತು ತಲೆ</span></td><td><span class="sw">ಪಾ ದದ<span class="t">ಸ</span></span><span class="sa">ರಾವಣನು</span></td><td><span class="sw"><span class="t">ಸಾ</span> ನೀದ</span><span class="sa">ತಂದಾತ್ಮ</span></td><td><span class="sw">ಪಾಮಗಾ</span><span class="sa">ಲಿಂಗದಾ</span></td><td><span class="sw">ರಿ ರಿಸ ರೀ</span><span class="sa">ಚರಿತೆ ಚಂ</span></td><td><span class="sw">ರಿ ರಿ ಮಾಗ</span><span class="sa">ದದಿ ಪೇಳು</span></td><td><span class="sw">ಸಾ , ,</span><span class="sa">ವೇ , ,</span></td><td><span class="sw">, , , ,</span><span class="sa">, , ,</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="sh-en">Anupallavi</span><span class="sh-kn">ಅನುಪಲ್ಲವಿ</span>
+    <span class="sh-raga">ರಾಗ ಕಾಂಭೋಜಿ · Rāga Kāmbhoji</span>
+  </div>
+  <table class="varna-table">
+    <tbody>
+      <tr><td><span class="sw">ಪದ <span class="t">ಸಾ</span><span class="t">ಸ</span></span><span class="sa">ಒಮ್ಮೆ ಕೈ</span></td><td><span class="sw"><span class="t">ಸ</span> <u>ಸನಿದಾ, ದ</u></span><span class="sa">ಕಸಿ ಮಾ - - ತೆ</span></td><td><span class="sw">ದಾರಿ ನೀ</span><span class="sa">ಪೂಜೆ ಗೈ</span></td><td><span class="sw">ದದ ಪದ<span class="t">ಸ</span></span><span class="sa">ದಿರೆ ಮರಳ</span></td><td><span class="sw">ಮಾಗಪದ</span><span class="sa">ಲಿಂಗವನು</span></td><td><span class="sw"><span class="t">ಸ</span><span class="t">ರಿ</span> <span class="t">ಗ</span> <span class="t">ರಿ</span><span class="t">ರಿ</span></span><span class="sa">ಕ ಡಲು ಸೆಳೆ</span></td><td><span class="sw"><span class="t">ಸಾ</span> , , ,</span><span class="sa">ಯೇ ..</span></td><td><span class="sw"><span class="t">ಸಾ</span> , , ,</span><span class="sa"></span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ದಾ<span class="t">ಗ</span><span class="t">ರಿ</span><span class="t">ಗ</span></span><span class="sa">ಒಮ್ಮನದ</span></td><td><span class="sw"><span class="t">ರೀ</span> <span class="t">ಸ</span><span class="t">ಸ</span><span class="t">ಸ</span></span><span class="sa">ಲೇ ವಚನ</span></td><td><span class="sw">ದಾ<span class="t">ರಿ</span> <span class="t">ಸ</span><span class="t">ಸ</span></span><span class="sa">ವಿತ್ತ ಸುತ</span></td><td><span class="sw">ನೀದಾಪ</span><span class="sa">ಲಂಕೇಶ</span></td><td><span class="sw">ಪದ ಮಾಗ</span><span class="sa">ಶಿವನಾತ್ಮ</span></td><td><span class="sw">ಪಾದ <span class="t">ಗ</span><span class="t">ರಿ</span></span><span class="sa">ಲಿಂಗ ತಹೆ</span></td><td><span class="sw"><span class="t">ಸಾ</span> , .</span><span class="sa">ನು ,..</span></td><td><span class="sw">, ,</span><span class="sa"></span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="sh-en">Charaṇa 1</span><span class="sh-kn">ಚರಣ ೧</span>
+    <span class="sh-raga">ರಾಗ ಸುಚರಿತ್ರ · Rāga Sucharitra</span><span class="sh-note">67th mēḷa</span>
+  </div>
+  <table class="varna-table">
+    <tbody>
+      <tr><td><span class="sw">ಪಾ ಮ ಪಾ</span><span class="sa">ಮಾತೆ ಗಿ -</span></td><td><span class="sw">ಮಮ ಗಾಗ</span><span class="sa">ತ್ತಿ ಹ ಭಾಷೆ</span></td><td><span class="sw">ಮಾಗಾರಿ</span><span class="sa">ಈ ಡೇರಿ</span></td><td><span class="sw">ಸಸ ರಿರಿ ಸ</span><span class="sa">ಸಲು ಶಿವನ</span></td><td><span class="sw">ಪಾಪ ದಾ</span><span class="sa">ವಾಸ ಕೈ</span></td><td><span class="sw">ನೀನಿ <span class="t">ಸ</span>ನಿ</span><span class="sa">ಲಾಸ ಗಿರಿ</span></td><td><span class="sw"><span class="t">ಸಾ</span></span><span class="sa">ಗೇ</span></td><td><span class="sw"><span class="t">ಸಾ</span>, , ,</span><span class="sa">ಓಂ . . .</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ಮಗರಿ ಸಸ</span><span class="sa">ತೆರಳಿ ದಶ</span></td><td><span class="sw"><span class="m">ನಿ</span><span class="m">ದ</span> <span class="m">ದಾ</span><span class="m">ಪ</span></span><span class="sa">ಶಿರ ತಾನು</span></td><td><span class="sw">ಸಸಸ ರಿಸ</span><span class="sa">ಹರನ ಕುರಿ</span></td><td><span class="sw">ಗಾರಿ- <span class="t">ಗಾ</span></span><span class="sa">ತಾಗಿ ಭೀ</span></td><td><span class="sw"><span class="t">ರಿ</span><span class="t">ಸ</span><span class="t">ಸ</span> ಪದ</span><span class="sa">ಕರದ ತಪ</span></td><td><span class="sw">ನಿಸ <span class="t">ಗಾ</span> <span class="t">ರಿ</span></span><span class="sa">ವನು ಮಾ ಡು</span></td><td><span class="sw"><span class="t">ಗಾ</span>, , ,</span><span class="sa">ತ</span></td><td><span class="sw"><span class="t">ಗಾ</span>, , ,</span><span class="sa">ಓಂ , ,</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw"><span class="t">ಮಾ</span><span class="t">ಗಾ</span><span class="t">ರಿ</span></span><span class="sa">ಈಡਰੇ</span></td><td><span class="sw"><span class="t">ಸ</span><span class="t">ಸ</span> <span class="t">ರೀ</span><span class="t">ರೀ</span></span><span class="sa">ನಗೆ ಎಂಬ</span></td><td><span class="sw"><span class="t">ಗಾ</span> <span class="t">ರಿ</span> <span class="t">ರಿ</span> <span class="t">ರಿ</span></span><span class="sa">ಹೆ ಮ್ಮೆಯಲಿ</span></td><td><span class="sw">ಪಾ <span class="t">ರೀ</span> <span class="t">ರೀ</span></span><span class="sa">ಇ ಪ್ಪತ್ತು</span></td><td><span class="sw">ಮಾ ಪದದ</span><span class="sa">ತೋ ಳಿನಲಿ</span></td><td><span class="sw">ನೀನಿ<span class="t">ಸ</span> ನಿ</span><span class="sa">ಪರ್ವತ ವ</span></td><td><span class="sw"><span class="t">ರೀ</span> , , ,</span><span class="sa">ನು</span></td><td><span class="sw"><span class="t">ರೀ</span> , , ,</span><span class="sa">ಓಂ . . .</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw"><span class="t">ರೀ</span><span class="t">ರಿ</span> <span class="t">ಸ</span><span class="t">ಸ</span></span><span class="sa">ಎತ್ತ ಹೊರ</span></td><td><span class="sw">ನಿನಿ ದಪಮ</span><span class="sa">ಡಲು- ಗಿರಿಜೆ</span></td><td><span class="sw">ಗರಿಗ ಮಾ</span><span class="sa">ಭಯದಿ ತ</span></td><td><span class="sw">ಗರಿ ಗಾಗ</span><span class="sa">ಬ್ಬಲು ಶರ್ವ</span></td><td><span class="sw">ಮಾಮಾಪ</span><span class="sa">ಉಂಗುಷ್ಟ</span></td><td><span class="sw">ದಾನೀನಿ</span><span class="sa">ವ ನ್ನೊತ್ತಿ</span></td><td><span class="sw"><span class="t">ಸಾ</span> , , ,</span><span class="sa">ದಾ</span></td><td><span class="sw"><span class="t">ಸಾ</span> , , ,</span><span class="sa">ಓಂ . . .</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="sh-en">Charaṇa 2</span><span class="sh-kn">ಚರಣ ೨</span>
+    <span class="sh-raga">ರಾಗ ಬಾಗೇಶ್ರೀ · Rāga Bāgēśrī</span>
+  </div>
+  <table class="varna-table">
+    <tbody>
+      <tr><td><span class="sw">ದ ನಿ ದ ಮಮ</span><span class="sa">ಪ ರ ಶಿ ವ ನ</span></td><td><span class="sw">ಪಪ ಗ ಗ ಗ</span><span class="sa">ಮನವೊಲಿಸೆ</span></td><td><span class="sw">ಗಾಗಮಾ</span><span class="sa">ಭ ಕ್ತಿ ಯೇ</span></td><td><span class="sw">ರಿ ರಿ ಸಾ ಸ</span><span class="sa">ಸೊಗವೆಂದು</span></td><td><span class="sw"><span class="m">ದಾ</span><span class="m">ನಿ</span> ಮಾ</span><span class="sa">ದೇಹ ವೀ</span></td><td><span class="sw">ಮಮ ಗ ಗಗ</span><span class="sa">ಣೆ ಯ ನುಡಿಸು</span></td><td><span class="sw">ಮಾ ,</span><span class="sa">ತ , ,</span></td><td><span class="sw">, ,</span><span class="sa">, ,</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ಗ ಗ ಗ ನಿ ನಿ</span><span class="sa">ಗಿ ರಿಯೊ ಡೆಯ</span></td><td><span class="sw">ದಾ<u>ದ<span class="t">ಸ</span>ನಿನಿದಾ</u></span><span class="sa">ನಾ ಮ ಹಿ ಮೆ</span></td><td><span class="sw">ಗಗ ನೀನಿ</span><span class="sa">ಗಳ ಪಾಡಿ</span></td><td><span class="sw"><span class="t">ಸ</span>ನಿ ದಾದ</span><span class="sa">ರಲು ರುದ್ರ</span></td><td><span class="sw">ಗಾಮ ದಾ</span><span class="sa">ಶಾಂತವಾ</span></td><td><span class="sw">ನಿನಿ <span class="t">ಸ</span> ನಿದ</span><span class="sa">ದನುಮನದ</span></td><td><span class="sw"><span class="t">ಸಾ</span> ,</span><span class="sa">ಲಿ . .</span></td><td><span class="sw">, .</span><span class="sa">, ,</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw"><span class="t">ಗ</span><span class="t">ಗ</span><span class="t">ಗ</span> <span class="t">ಮಾ</span></span><span class="sa">ಕರುಣೆಯಾ</span></td><td><span class="sw"><span class="t">ಗ</span><span class="t">ಗ</span><span class="t">ರಿ</span><span class="t">ಸ</span><span class="t">ಸ</span></span><span class="sa">ಕಡಲವನು</span></td><td><span class="sw">ನೀ<span class="t">ರಿ</span> <span class="t">ಸ</span><span class="t">ಸ</span></span><span class="sa">ರಾವಣನು</span></td><td><span class="sw">ದಾ ನಿ ದಾ</span><span class="sa">ಬೇ ಡಿ ದಾ</span></td><td><span class="sw">ಗಾಮದಾ</span><span class="sa">ಆ ತ್ಮ ಲಿಂ</span></td><td><span class="sw">ದನಿ <span class="t">ಗಾ</span><span class="t">ರಿ</span></span><span class="sa">ಗವ ನೀಡು</span></td><td><span class="sw"><span class="t">ಸಾ</span> , ,</span><span class="sa">ತ , ,</span></td><td><span class="sw">, ,</span><span class="sa">, ,</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ದ ದ ದ ನೀ</span><span class="sa">ಮರುಳುಹೋ</span></td><td><span class="sw">ದದ ಮಾಮ</span><span class="sa">ಗದಿರಯ್ಯ!</span></td><td><span class="sw">ಗಮರೀಸ</span><span class="sa">ನೆಲದಲ್ಲಿ</span></td><td><span class="sw">ಮಾಮಪಗ</span><span class="sa">ಇ ಟ್ಟ ರಿ ದು</span></td><td><span class="sw">ಗಾ ನೀನಿ</span><span class="sa">ಮತ್ತಿನ್ನು</span></td><td><span class="sw">ಗ ಮ ದ ನಿ ನಿ</span><span class="sa">ದೊರೆಯದೆನು</span></td><td><span class="sw"><span class="m">ಸಾ</span> , ,</span><span class="sa">ತ , ,</span></td><td><span class="sw">, ,</span><span class="sa">, ,</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="sh-en">Charaṇa 3</span><span class="sh-kn">ಚರಣ ೩</span>
+    <span class="sh-raga">ರಾಗ (ಮಿಶ್ರ) ತಿಲಂಗ್ · Rāga (Mishra) Tilang</span><span class="sh-note">ni* = kākali niṣāda</span>
+  </div>
+  <table class="varna-table">
+    <tbody>
+      <tr><td><span class="sw"><span class="t">ಸ</span><span class="t">ಸ</span> ನಿ ಪ ಮ</span><span class="sa">ರವಿಮುಳುಗು</span></td><td><span class="sw">ನಿ ಪ ಮಾ ಗ</span><span class="sa">ತಿ ರೆ ಸಂ ಜೆ</span></td><td><span class="sw">ಗಮಗ ಸಸ</span><span class="sa">ಗಣಪತಿಯು</span></td><td><span class="sw"><span class="m">ನಿ</span> ಸಗಾಗ</span><span class="sa">ವಟುವೇಷ</span></td><td><span class="sw">ಮಮಮನಿಪ</span><span class="sa">ಧರಿ ಸಿ ಬಂ</span></td><td><span class="sw">ಮಗ ಸಸಸ</span><span class="sa">ದಿರೆ ದಶಮು</span></td><td><span class="sw">ಗಾ , , ,</span><span class="sa">ಖ , , ,</span></td><td><span class="sw"><span class="m">ನಿ</span> ಸ ಗ ಮ ಪ</span><span class="sa">ಅ ವ ನೊ ಡ ನೆ</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw">ಗಮ ಗಸಸ</span><span class="sa">ಸವಿ ನುಡಿದು</span></td><td><span class="sw">ಪಾಪ ಮಾ</span><span class="sa">ಅ ರ್ಘ್ಯ ವ</span></td><td><span class="sw">ನೀ ಪಪಮ</span><span class="sa">ನ್ನೀ ವ ವ ರೆ</span></td><td><span class="sw">ಗಾ ಮಾಮ</span><span class="sa">ಗೂ ಆ ತ್ಮ</span></td><td><span class="sw">ಗಾಮಪನಿ*</span><span class="sa">ಲಿಂಗವನು</span></td><td><span class="sw"><span class="t">ಸ</span><span class="t">ಸ</span>ನಿ*ಸನಿ*</span><span class="sa">ಹಿಡಿದೆರೆನಲು</span></td><td><span class="sw"><span class="t">ಸಾ</span> , , ,</span><span class="sa">- - -</span></td><td><span class="sw">, , (ಮಾಗ)</span><span class="sa">, , (ಬಾಲ)</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw"><span class="t">ಸ</span><span class="t">ಮ</span><span class="t">ಗಾ</span><span class="t">ಮ</span></span><span class="sa">ನವಮೂರು</span></td><td><span class="sw"><span class="t">ಗಾ</span><span class="t">ಸ</span><span class="t">ನಿ*</span><span class="t">ಸ</span></span><span class="sa">ಬಾರಿ ಕರೆ</span></td><td><span class="sw"><span class="t">ಗ</span><span class="t">ಸ</span> <span class="t">ಸಾ</span>ನಿ</span><span class="sa">ಯಲು ಬಾರ</span></td><td><span class="sw">ಪಮಗಮಪ</span><span class="sa">ದಿರೆ ಅದನು</span></td><td><span class="sw">ನಿ ಪ ಮಪ ಮ</span><span class="sa">ಕೆಳಗಡೆಯೆ</span></td><td><span class="sw">ಪಾನಿ <span class="t">ಸ</span>ನಿ</span><span class="sa">ಇ ಟ್ಟು ತೆರ</span></td><td><span class="sw">ಪ ನಿ <span class="t">ಸಾ</span><span class="t">ಸ</span></span><span class="sa">ಳಿರಲಾ ಕ</span></td><td><span class="sw">ನಿ <span class="t">ಸ</span> <span class="t">ಗಾ</span></span><span class="sa">ರಿ ಮು ಖಾ</span></td></tr>
+      <tr class="avarta-div"><td colspan="8"></td></tr>
+      <tr><td><span class="sw"><span class="t">ಮ</span><span class="t">ಗ</span><span class="t">ಮಾ</span><span class="t">ಮ</span></span><span class="sa">ಭ ವ ನಾ ಶ</span></td><td><span class="sw"><span class="t">ಗಾ</span>ನಿ*ನಿ*ಸ</span><span class="sa">ಶಂಕ ರ ನು</span></td><td><span class="sw">ನೀಪ ಮಾ</span><span class="sa">ಇಂತು ಗೋ</span></td><td><span class="sw">ಗಮಪಾನಿ</span><span class="sa">ಕರ್ಣದಲಿ</span></td><td><span class="sw">ನಿ*ನಿ*ಪ ಪ ಮ</span><span class="sa">ನೆ ಲೆ ಸಿ ಪೊರೆ</span></td><td><span class="sw">ನಿ ನಿಪಾ ಮ</span><span class="sa">ದಿ ಹನ ಮ್ಮ</span></td><td><span class="sw">ನೀ, ,ಮ</span><span class="sa">ನೂ, ಮ</span></td><td><span class="sw">ಪಾ ನಿನಿ <span class="t">ಸ</span></span><span class="sa">ಹಾ ಬಲನು</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
