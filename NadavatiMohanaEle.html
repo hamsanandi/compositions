@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಮೋಹನ ಏಳೆ (ನಾದಾವತಿ)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;600;700&family=Noto+Serif+Kannada:wght@400;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--border:#d4c5a9;--border-light:#c0aa88;--gold:#8b5e1a;--gold-light:#6b4510;--gold-dim:#a0783a;--swara:#1a1208;--sahitya:#1a4a30;--section-bg:#fdf9f3;--header-bg:#f5ede0;--beat-label:#8a7055;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--swara);font-family:'Noto Sans Kannada',sans-serif;padding:2rem 1rem 4rem;}
+  .title-block{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);position:relative;}
+  .title-block::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:140px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .raga-label{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:0.6rem;}
+  .title-kn{font-family:'Noto Serif Kannada',serif;font-size:1.8rem;color:var(--gold-light);font-weight:600;margin-bottom:0.3rem;}
+  .title-sub{font-size:0.8rem;color:var(--beat-label);margin-bottom:0.5rem;}
+  .raga-chain{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:0.4rem;font-size:0.68rem;font-family:'Cinzel',serif;letter-spacing:0.04em;}
+  .rc{padding:0.18rem 0.65rem;background:var(--header-bg);border:1px solid var(--border);color:var(--gold-dim);}
+  .rc+.rc{border-left:none;}
+  .rc:first-child{border-radius:3px 0 0 3px;}
+  .rc:last-child{border-radius:0 3px 3px 0;}
+  .rc-arr{padding:0.18rem 0.25rem;background:var(--header-bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--border-light);}
+  .scales-block{margin-bottom:2rem;padding:0.9rem 1.2rem;border:1px solid var(--border);background:var(--section-bg);}
+  .scale-row{font-size:0.78rem;line-height:2.2;margin-bottom:0.1rem;}
+  .scale-lbl{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--gold-dim);text-transform:uppercase;margin-right:0.5rem;}
+  .sahitya-block{margin-bottom:2rem;padding:1rem 1.25rem;border:1px solid var(--border);border-left:3px solid var(--gold-dim);background:var(--section-bg);}
+  .sahitya-title{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.28em;color:var(--gold);text-transform:uppercase;margin-bottom:0.7rem;}
+  .sah-line{font-family:'Noto Serif Kannada',serif;font-size:0.85rem;line-height:2.1;color:var(--swara);}
+  .section{margin-bottom:2rem;}
+  .section-header{padding:0.5rem 0.75rem;background:var(--header-bg);border-left:3px solid var(--gold);margin-bottom:0;display:flex;align-items:baseline;gap:0.7rem;flex-wrap:wrap;}
+  .sh-en{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;}
+  .sh-kn{font-family:'Noto Sans Kannada',sans-serif;font-size:0.8rem;color:var(--gold-dim);}
+  .sh-raga{font-family:'Noto Serif Kannada',serif;font-size:0.73rem;color:var(--beat-label);}
+  .sh-note{font-size:0.6rem;font-family:'Cinzel',serif;letter-spacing:0.1em;color:var(--beat-label);font-style:italic;}
+  .cs-label{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.18em;color:var(--gold-dim);padding:0.2rem 0.75rem;background:#f8f2e8;border-left:3px solid var(--border-light);border-bottom:1px solid var(--border);}
+  .varna-table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--section-bg);border:1px solid var(--border);}
+  .tala-group th{font-family:'Noto Sans Kannada',sans-serif;font-size:0.7rem;font-weight:600;color:var(--gold);text-align:center;padding:0.3rem 0.2rem;background:#e8d8b8;border:1px solid var(--border-light);}
+  .akshar-header th{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.08em;color:var(--beat-label);text-align:center;padding:0.25rem 0.2rem 0.35rem;border:1px solid var(--border);background:#ede0cc;width:12.5%;}
+  .varna-table td{border:1px solid var(--border);padding:0.45rem 0.3rem;vertical-align:top;width:12.5%;}
+  .sw{font-family:'Noto Sans Kannada',sans-serif;font-size:0.82rem;color:var(--swara);display:block;line-height:1.3;padding-top:0.8em;padding-bottom:0.55em;}
+  .jt{font-family:'Noto Sans Kannada',sans-serif;font-size:0.78rem;color:#6a3a9a;display:block;line-height:1.5;margin-top:0.2rem;padding-top:0.2rem;border-top:1px dashed #c0a8e0;}
+  .sa{font-family:'Noto Serif Kannada',serif;font-size:0.8rem;color:var(--sahitya);display:block;line-height:1.5;margin-top:0.3rem;padding-top:0.3rem;border-top:1px dashed #a8ccb8;}
+  .t{color:#cc0000;display:inline-block;position:relative;}
+  .t::before{content:'•';position:absolute;top:-0.82em;left:50%;transform:translateX(-50%);font-size:0.5em;line-height:1;color:#cc0000;}
+  .m{color:#007700;display:inline-block;position:relative;}
+  .m::after{content:'•';position:absolute;bottom:-0.6em;left:50%;transform:translateX(-50%);font-size:0.5em;line-height:1;color:#007700;}
+  .avarta-div td{height:4px;background:linear-gradient(90deg,var(--border),var(--border-light),var(--border));padding:0;border:none;}
+  .legend{display:flex;gap:1.2rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap;align-items:center;}
+  .legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.7rem;color:var(--beat-label);}
+  .legend-dot{width:8px;height:8px;border-radius:50%;}
+  .line{display:grid;grid-template-columns:repeat(var(--n),1fr);border:1px solid var(--border);background:var(--section-bg);margin-bottom:0.35rem;}
+  .av{padding:0.35rem 0.4rem;border-right:2px solid var(--border-light);min-width:0;}
+  .av:last-child{border-right:none;}
+  .bar{color:var(--border-light);padding:0 0.15rem;}
+  .lnote{font-size:0.7rem;color:var(--beat-label);margin:-0.1rem 0 0.5rem 0.2rem;font-style:italic;}
+  .rep{font-size:0.72rem;color:var(--beat-label);margin:0.2rem 0 1.2rem 0.2rem;font-style:italic;}
+  .sw .t,.sw .m{white-space:pre;}
+  .en-block{margin-top:0.4rem;padding-top:0.25rem;border-top:1px solid var(--border);font-family:'Segoe UI',Arial,sans-serif;}
+  .en-block .sw-en,.en-block .sa-en{font-family:'Segoe UI',Arial,sans-serif;}
+  .en-block .sw-en{font-size:0.8rem;padding-top:0.7em;padding-bottom:0.45em;}
+  .en-block .sa-en{font-size:0.74rem;font-family:'Segoe UI',Arial,sans-serif;font-style:italic;}
+  .ud-label{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;color:var(--gold);margin:0.2rem 0 0.4rem;}</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="raga-label">ನಾದಾವತಿ &nbsp;·&nbsp; Nādāvati &nbsp;·&nbsp; Mōhana Ēḷe &nbsp;·&nbsp; Rūpaka Tāḷa</div>
+  <div class="title-kn">ಮೋಹನ ಏಳೆ (ನಾದಾವತಿ)</div>
+  <div class="title-sub">ರಾಗ: ಮೋಹನ &nbsp;|&nbsp; ತಾಳ: ರೂಪಕ &nbsp;|&nbsp; ನಾದಾವತಿ ಎನ್ನುವ ರೀತಿಯ ಒಂದು ಏಳೆ (ಪ್ರಬಂಧ)</div>
+  <div class="raga-chain"><span class="rc">ಮೋಹನ · Mōhana</span></div>
+</div>
+
+<div class="scales-block">
+  <div class="scale-row"><span class="scale-lbl">ಮೋಹನ · Mōhana</span>(28ನೆಯ ಮೇಳ ಹರಿಕಾಂಭೋಜಿ ಜನ್ಯ · janya of Harikāmbhoji): S R₂ G₃ P D₂ S | S D₂ P G₃ R₂ S</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#1a1208"></div> Madhyasthayi</div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#cc0000"></div>&nbsp;
+    <span class="sw" style="display:inline-flex;gap:0.15rem;padding-top:0.6em;padding-bottom:0;font-size:0.82rem"><span class="t">ಸ</span><span class="t">ರಿ</span><span class="t">ಗ</span></span>&nbsp; Tarasthayi
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#007700"></div>&nbsp;
+    <span class="sw" style="display:inline-flex;gap:0.15rem;padding-top:0;padding-bottom:0.5em;font-size:0.82rem"><span class="m">ಗ</span><span class="m">ಪ</span><span class="m">ದ</span></span>&nbsp; Mandrasthayi
+  </div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1a4a30"></div> ಸಾಹಿತ್ಯ</div>
+  <div class="legend-item">Each box = one āvarta; &nbsp;|&nbsp; = aṅga (drutam / laghu) break</div>
+</div>
+
+<div class="sahitya-block">
+  <div class="sahitya-title">ಶುದ್ಧ ಸಾಹಿತ್ಯ</div>
+  <div class="ud-label">ಉದ್ಗ್ರಾಹ · UDGRAHA</div>
+  <div class="sah-line">ಹಾದಿಯ ಮಕ್ಕಳು ಆಟವನಾಡದೆ ಹಾಗೆ ಕುಳಿತಿರೆ ‖</div>
+  <div class="sah-line">ಬೀದಿಯ ಗೋವ್ಗಳು ಮೇವನು ಮೆಲ್ಕುವುದಾಗಲೆ ಮರೆಯೆ ‖</div>
+  <div class="sah-line">ನಾದವನೊಯ್ದಿದೆ ಮೆಲ್ಲಗೆ ಬೀಸುವ ಗಾಳಿಯು ಮುದದೆ ‖ ೧ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ಕರೆಯುತಲಿದೆ ಆ ಕೊಳಲಿನ ಸವಿಯಿಂಚರ ‖</div>
+  <div class="sah-line">ಧರೆಯಲಿ ತಾನಳಿಸುತಲಿದೆ ನಲವಿನ ಬರ ‖ ಧ್ರುವ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ತೇಲಿ ಬರುತ್ತಿರೆ ಮೋಹನ ರಾಗವು ಮೋಹಕವಹುದೆ</div>
+  <div class="sah-line">ಬಾಳನು ಕಾಡುವ ಗೋಳುಗಳೆಲ್ಲವ ತಾನು ಮರೆಸಿದೆ ‖</div>
+  <div class="sah-line">ಕೇಳುತಲಿದ್ದರೆ ಕಾಣುವೆ ಸ್ವರ್ಗವನೀಧರೆಯೊಳಗೆ ‖ ೨ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ವೇಣುವಿನೋದನ ಕೃಷ್ಣನ ಗಾನವ ಕೇಳೆಲೆ ಚದುರೆ ‖</div>
+  <div class="sah-line">ಹುಣ್ಣಿಮೆ ಸಂಜೆಯ ವೇಳೆಗೆ ಹಬ್ಬಿಸಿ ಪ್ರೇಮವನಿಳೆಗೆ ‖</div>
+  <div class="sah-line">ಹೆಣ್ಣುಗಳೆಲ್ಲರು ಗೋಕುಲ ಗೊಲ್ಲನನಿಟ್ಟು ಮನದಲೆ ‖ ೩ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">ಕೌಶಿಕೇಶನು ಕಾಂತಿರೂಪನು ನಿಂದಿರಲಾ ಯಮುನೆಯ ದಡದಲಿ ‖ ಆಭೋಗ ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line">(ಪ್ರತಿ ಪಾದದ ನಂತರ ಧ್ರುವ: ಕರೆಯುತಲಿದೆ ಆ ಕೊಳಲಿನ ಸವಿಯಿಂಚರ ‖ ಧರೆಯಲಿ ತಾನಳಿಸುತಲಿದೆ ನಲವಿನ ಬರ ‖)</div>
+</div>
+
+<div class="sahitya-block">
+  <div class="sahitya-title">Shuddha Sahitya — in English script</div>
+  <div class="ud-label">UDGRAHA</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">hādiya makkaḷu āṭavanāḍade hāge kuḷitire ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">bīdiya gōvgaḷu mēvanu melkuvudāgale mareye ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">nādavanoydide mellage bīsuva gāḷiyu mudade ‖ 1 ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">kareyutalide ā koḷalina saviyiṃcara ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">dhareyali tānaḷisutalide nalavina bara ‖ dhruva ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">tēli baruttire mōhana rāgavu mōhakavahude</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">bāḷanu kāḍuva gōḷugaḷellava tānu mareside ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">kēḷutaliddare kāṇuve svargavanīdhareyoḷage ‖ 2 ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">vēṇuvinōdana kṛṣṇana gānava kēḷele cadure ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">huṇṇime saṃjeya vēḷege habbisi prēmavaniḷege ‖</div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">heṇṇugaḷellaru gōkula gollananiṭṭu manadale ‖ 3 ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">kauśikēśanu kāṃtirūpanu niṃdiralā yamuneya daḍadali ‖ ābhōga ‖</div>
+  <div style="height:0.5rem"></div>
+  <div class="sah-line" style="font-family:'Segoe UI',Arial,sans-serif;font-style:italic;font-size:0.82rem">(prati pādada naṃtara dhruva: kareyutalide ā koḷalina saviyiṃcara ‖ dhareyali tānaḷisutalide nalavina bara ‖)</div>
+</div>
+
+<div class="section">
+  <div class="section-header"><span class="sh-en">Pāda 1</span><span class="sh-kn">ಪಾದ ೧</span><span class="sh-raga">ರಾಗ ಮೋಹನ · Rāga Mōhana · ತಾಳ ರೂಪಕ · Rūpaka</span></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ದಾ <span class="bar">|</span> ಪ ದ ಪಾ</span><span class="sa">ಹಾ <span class="bar">|</span> ದಿಯ ಮ -</span><div class="en-block"><span class="sw sw-en">D , <span class="bar">|</span> P D P ,</span><span class="sa sa-en">hā <span class="bar">|</span> diya ma -</span></div></div><div class="av"><span class="sw">ಗರಿ <span class="bar">|</span> ಸಾ . <span class="m">ಪ</span> <span class="m">ದ</span></span><span class="sa">ಕ್ಕಳು <span class="bar">|</span> ಆ ಟ ವ</span><div class="en-block"><span class="sw sw-en">GR <span class="bar">|</span> S , . <span class="m">P</span> <span class="m">D</span></span><span class="sa sa-en">kkaḷu <span class="bar">|</span> ā ṭa va</span></div></div><div class="av"><span class="sw">ಸಾ <span class="bar">|</span> ರಿ ಗ . ದಾ</span><span class="sa">ನಾ <span class="bar">|</span> ದ ದೆ ಹಾ</span><div class="en-block"><span class="sw sw-en">S , <span class="bar">|</span> R G . D ,</span><span class="sa sa-en">nā <span class="bar">|</span> da de hā</span></div></div><div class="av"><span class="sw">ಗಗ <span class="bar">|</span> ದ ಪ ದಾ .</span><span class="sa">ಗೆ ಕು <span class="bar">|</span> ಳಿ ತಿ ರೆ ,</span><div class="en-block"><span class="sw sw-en">GG <span class="bar">|</span> D P D , .</span><span class="sa sa-en">ge ku <span class="bar">|</span> ḷi ti re ,</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw"><span class="t">ಸಾ</span> <span class="bar">|</span> ದ ಪ ಗಾ</span><span class="sa">ಬೀ <span class="bar">|</span> ದಿಯ ಗೋ</span><div class="en-block"><span class="sw sw-en"><span class="t">S ,</span> <span class="bar">|</span> D P G ,</span><span class="sa sa-en">bī <span class="bar">|</span> diya gō</span></div></div><div class="av"><span class="sw">ರಿ ರಿ <span class="bar">|</span> ರೀ ಪ ಗ</span><span class="sa">ವ್ಗಳು <span class="bar">|</span> ಮೇವನು</span><div class="en-block"><span class="sw sw-en">R R <span class="bar">|</span> R , P G</span><span class="sa sa-en">vgaḷu <span class="bar">|</span> mēvanu</span></div></div><div class="av"><span class="sw">ರೀ <span class="bar">|</span> ಸ <span class="m">ದ</span> ಸಾ</span><span class="sa">ಮೆ <span class="bar">|</span> ಲ್ಕುವುದಾ</span><div class="en-block"><span class="sw sw-en">R , <span class="bar">|</span> S <span class="m">D</span> S ,</span><span class="sa sa-en">me <span class="bar">|</span> lkuvudā</span></div></div><div class="av"><span class="sw">ಗ ರಿ <span class="bar">|</span> ಗ ರಿ ಸಾ</span><span class="sa">ಗಲೆ <span class="bar">|</span> ಮ ರೆ ಯೆ</span><div class="en-block"><span class="sw sw-en">G R <span class="bar">|</span> G R S ,</span><span class="sa sa-en">gale <span class="bar">|</span> ma re ye</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ರಿ ಗ <span class="bar">|</span> ದ ಪ ಗ ರಿ</span><div class="en-block"><span class="sw sw-en">R G <span class="bar">|</span> D P G R</span></div></div><div class="av"><span class="sw">ಪಾ - <span class="bar">|</span> ದ ಪ <span class="t">ಸ</span> ದ</span><div class="en-block"><span class="sw sw-en">P , - <span class="bar">|</span> D P <span class="t">S</span> D</span></div></div><div class="av"><span class="sw"><span class="t">ಗ</span> <span class="t">ರಿ</span> <span class="bar">|</span> <span class="t">ಸಾ</span> - <span class="t">ರಿ</span> ದ</span><div class="en-block"><span class="sw sw-en"><span class="t">G</span> <span class="t">R</span> <span class="bar">|</span> <span class="t">S ,</span> - <span class="t">R</span> D</span></div></div><div class="av"><span class="sw">, <span class="t">ಸಾ</span> <span class="bar">|</span> , ಪಾ , ದ</span><div class="en-block"><span class="sw sw-en">, <span class="t">S ,</span> <span class="bar">|</span> , P , , D</span></div></div></div>
+  <div class="lnote">(ಪ್ರಯೋಗ, ಸ್ವರದಲ್ಲಿ ಮಾತ್ರ) &nbsp;·&nbsp; (Prayoga — in swaras only)</div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw"><span class="t">ಗಾ</span> <span class="bar">|</span> <span class="t">ರಿ</span> <span class="t">ಸ</span> <span class="t">ರೀ</span></span><span class="sa">ನಾ <span class="bar">|</span> ದವ ನೊ</span><div class="en-block"><span class="sw sw-en"><span class="t">G ,</span> <span class="bar">|</span> <span class="t">R</span> <span class="t">S</span> <span class="t">R ,</span></span><span class="sa sa-en">nā <span class="bar">|</span> dava no</span></div></div><div class="av"><span class="sw"><span class="t">ಸ</span> ದ <span class="bar">|</span> <span class="t">ಸಾ</span> ದ ಪ</span><span class="sa">ಯ್ದಿದೆ <span class="bar">|</span> ಮೆ ಲ್ಲಗೆ</span><div class="en-block"><span class="sw sw-en"><span class="t">S</span> D <span class="bar">|</span> <span class="t">S ,</span> D P</span><span class="sa sa-en">ydide <span class="bar">|</span> me llage</span></div></div><div class="av"><span class="sw">ದಾ <span class="bar">|</span> ಪ ಗ <span class="bar">|</span> <span class="t">ಸಾ</span></span><span class="sa">ಬೀ <span class="bar">|</span> ಸುವ <span class="bar">|</span> ಗಾ</span><div class="en-block"><span class="sw sw-en">D , <span class="bar">|</span> P G <span class="bar">|</span> <span class="t">S ,</span></span><span class="sa sa-en">bī <span class="bar">|</span> suva <span class="bar">|</span> gā</span></div></div><div class="av"><span class="sw">ದ ಪ <span class="bar">|</span> ಗ ರಿ <span class="bar">|</span> ಸಾ</span><span class="sa">ಳಿ ಯು <span class="bar">|</span> ಮುದ <span class="bar">|</span> ದೆ</span><div class="en-block"><span class="sw sw-en">D P <span class="bar">|</span> G R <span class="bar">|</span> S ,</span><span class="sa sa-en">ḷi yu <span class="bar">|</span> muda <span class="bar">|</span> de</span></div></div></div>
+  <div class="lnote">‖ ೧ ‖ &nbsp;·&nbsp; ‖ 1 ‖</div>
+</div>
+<div class="section">
+  <div class="section-header"><span class="sh-en">Dhruva</span><span class="sh-kn">ಧ್ರುವ</span><span class="sh-raga">ರಾಗ ಮೋಹನ · Rāga Mōhana · ತಾಳ ರೂಪಕ · Rūpaka</span></div>
+  <div class="line" style="--n:3"><div class="av"><span class="sw"><span class="m">ಪ</span> <span class="m">ದ</span> <span class="bar">|</span> ಸ ರಿ ಗ ಗ</span><span class="sa">ಕ ರೆ <span class="bar">|</span> ಯು ತ ಲಿ ದೆ</span><div class="en-block"><span class="sw sw-en"><span class="m">P</span> <span class="m">D</span> <span class="bar">|</span> S R G G</span><span class="sa sa-en">ka re <span class="bar">|</span> yu ta li de</span></div></div><div class="av"><span class="sw">ದಾ ಪ ಗ ಪ ದ <span class="bar">|</span> <span class="t">ಸ</span> ದ ಪಾ ದ <span class="t">ಸ</span></span><span class="sa">ಆ ಕೊ ಳ ಲಿ ನ <span class="bar">|</span> ಸ ವಿ ಯಿಂ ಚ ರ</span><div class="en-block"><span class="sw sw-en">D , P G P D <span class="bar">|</span> <span class="t">S</span> D P , D <span class="t">S</span></span><span class="sa sa-en">ā ko ḷa li na <span class="bar">|</span> sa vi yiṃ ca ra</span></div></div><div class="av"><span class="sw"><span class="t">ಸಾ</span> <span class="t">ರಿ</span> ದ <span class="t">ಸಾ</span></span><span class="sa">- - - -</span><div class="en-block"><span class="sw sw-en"><span class="t">S ,</span> <span class="t">R</span> D <span class="t">S ,</span></span><span class="sa sa-en">- - - -</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ದ <span class="t">ರಿ</span> <span class="bar">|</span> <span class="t">ಸ</span> ದ <span class="t">ಸಾ</span></span><span class="sa">ಧ ರೆ <span class="bar">|</span> ಯ ಲಿ ತಾ</span><div class="en-block"><span class="sw sw-en">D <span class="t">R</span> <span class="bar">|</span> <span class="t">S</span> D <span class="t">S ,</span></span><span class="sa sa-en">dha re <span class="bar">|</span> ya li tā</span></div></div><div class="av"><span class="sw">ದ ದ <span class="t">ರಿ</span> <span class="t">ಸ</span> ದ ಪ</span><span class="sa">ಅ ಳಿ ಸು - ತ್ತ ಲಿ</span><div class="en-block"><span class="sw sw-en">D D <span class="t">R</span> <span class="t">S</span> D P</span><span class="sa sa-en">a ḷi su - tta li</span></div></div><div class="av"><span class="sw">ದ ಪ ಗ ರಿ ಗ ಸ</span><span class="sa">ನ ಲ ವಿ ನ ಬ ರ</span><div class="en-block"><span class="sw sw-en">D P G R G S</span><span class="sa sa-en">na la vi na ba ra</span></div></div><div class="av"><span class="sw">ಸಾ ರಿ <span class="m">ದ</span> ಸಾ</span><span class="sa">ಆ - - - -</span><div class="en-block"><span class="sw sw-en">S , R <span class="m">D</span> S ,</span><span class="sa sa-en">ā - - - -</span></div></div></div>
+  <div class="lnote">‖ ಧ್ರುವ ‖ &nbsp;·&nbsp; ‖ dhruva ‖</div>
+</div>
+<div class="section">
+  <div class="section-header"><span class="sh-en">Pāda 2</span><span class="sh-kn">ಪಾದ ೨</span><span class="sh-raga">ರಾಗ ಮೋಹನ · Rāga Mōhana · ತಾಳ ರೂಪಕ · Rūpaka</span></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ದಾ <span class="bar">|</span> ಪ ದ ಪಾ</span><span class="sa">ತೇ <span class="bar">|</span> ಲಿ ಬ ರು</span><div class="en-block"><span class="sw sw-en">D , <span class="bar">|</span> P D P ,</span><span class="sa sa-en">tē <span class="bar">|</span> li ba ru</span></div></div><div class="av"><span class="sw">ಗರಿ <span class="bar">|</span> ಸಾ . <span class="m">ಪ</span> <span class="m">ದ</span></span><span class="sa">ತ್ತಿ ರೆ <span class="bar">|</span> ಮೋಹನ</span><div class="en-block"><span class="sw sw-en">GR <span class="bar">|</span> S , . <span class="m">P</span> <span class="m">D</span></span><span class="sa sa-en">tti re <span class="bar">|</span> mōhana</span></div></div><div class="av"><span class="sw">ಸಾ <span class="bar">|</span> ರಿ ಗ . ದಾ</span><span class="sa">ರಾ <span class="bar">|</span> ಗ ವು ಮೋ</span><div class="en-block"><span class="sw sw-en">S , <span class="bar">|</span> R G . D ,</span><span class="sa sa-en">rā <span class="bar">|</span> ga vu mō</span></div></div><div class="av"><span class="sw">ಗಗ <span class="bar">|</span> ದ ಪ ದಾ .</span><span class="sa">ಹ ಕ <span class="bar">|</span> ವ ಹು ದೆ</span><div class="en-block"><span class="sw sw-en">GG <span class="bar">|</span> D P D , .</span><span class="sa sa-en">ha ka <span class="bar">|</span> va hu de</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw"><span class="t">ಸಾ</span> <span class="bar">|</span> ದ ಪ ಗಾ</span><span class="sa">ಬಾ <span class="bar">|</span> ಳ ನು ಕಾ</span><div class="en-block"><span class="sw sw-en"><span class="t">S ,</span> <span class="bar">|</span> D P G ,</span><span class="sa sa-en">bā <span class="bar">|</span> ḷa nu kā</span></div></div><div class="av"><span class="sw">ರಿ ರಿ <span class="bar">|</span> ರೀ ಪ ಗ</span><span class="sa">ಡುವ <span class="bar">|</span> ಗೋಳುಗ</span><div class="en-block"><span class="sw sw-en">R R <span class="bar">|</span> R , P G</span><span class="sa sa-en">ḍuva <span class="bar">|</span> gōḷuga</span></div></div><div class="av"><span class="sw">ರೀ <span class="bar">|</span> ಸ <span class="m">ದ</span> ಸಾ</span><span class="sa">ಳೆ <span class="bar">|</span> ಲ್ಲವ ತಾ</span><div class="en-block"><span class="sw sw-en">R , <span class="bar">|</span> S <span class="m">D</span> S ,</span><span class="sa sa-en">ḷe <span class="bar">|</span> llava tā</span></div></div><div class="av"><span class="sw">ಗ ರಿ <span class="bar">|</span> ಗ ರಿ ಸಾ</span><span class="sa">ನುಮ <span class="bar">|</span> ರೆಸಿ ದೆ</span><div class="en-block"><span class="sw sw-en">G R <span class="bar">|</span> G R S ,</span><span class="sa sa-en">numa <span class="bar">|</span> resi de</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ರಿ ಗ <span class="bar">|</span> ದ ಪ ಗ ರಿ</span><span class="sa">ಅ - <span class="bar">|</span> - - - -</span><div class="en-block"><span class="sw sw-en">R G <span class="bar">|</span> D P G R</span><span class="sa sa-en">a - <span class="bar">|</span> - - - -</span></div></div><div class="av"><span class="sw">ಪಾ - <span class="bar">|</span> ದ ಪ <span class="t">ಸ</span> ದ</span><span class="sa">ಅ - <span class="bar">|</span> - - - -</span><div class="en-block"><span class="sw sw-en">P , - <span class="bar">|</span> D P <span class="t">S</span> D</span><span class="sa sa-en">a - <span class="bar">|</span> - - - -</span></div></div><div class="av"><span class="sw"><span class="t">ಗ</span> <span class="t">ರಿ</span> <span class="bar">|</span> <span class="t">ಸಾ</span> - <span class="t">ರಿ</span> ದ</span><span class="sa">ಆ - - - -</span><div class="en-block"><span class="sw sw-en"><span class="t">G</span> <span class="t">R</span> <span class="bar">|</span> <span class="t">S ,</span> - <span class="t">R</span> D</span><span class="sa sa-en">ā - - - -</span></div></div><div class="av"><span class="sw">, <span class="t">ಸಾ</span> <span class="bar">|</span> , ಪಾ , ದ</span><span class="sa">ಆ - - - -</span><div class="en-block"><span class="sw sw-en">, <span class="t">S ,</span> <span class="bar">|</span> , P , , D</span><span class="sa sa-en">ā - - - -</span></div></div></div>
+  <div class="lnote">(ಪ್ರಯೋಗ — ಇಲ್ಲಿ ಅಕಾರದಲ್ಲಿ ಮಾತ್ರ) &nbsp;·&nbsp; (Prayoga — here only on the vowel "a")</div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw"><span class="t">ಗಾ</span> <span class="bar">|</span> <span class="t">ರಿ</span> <span class="t">ಸ</span> <span class="t">ರೀ</span></span><span class="sa">ಕೇ <span class="bar">|</span> ಳು ತ ಲಿ</span><div class="en-block"><span class="sw sw-en"><span class="t">G ,</span> <span class="bar">|</span> <span class="t">R</span> <span class="t">S</span> <span class="t">R ,</span></span><span class="sa sa-en">kē <span class="bar">|</span> ḷu ta li</span></div></div><div class="av"><span class="sw"><span class="t">ಸ</span> ದ <span class="bar">|</span> <span class="t">ಸಾ</span> ದ ಪ</span><span class="sa">ದ್ದರೆ <span class="bar">|</span> ಕಾಣುವೆ</span><div class="en-block"><span class="sw sw-en"><span class="t">S</span> D <span class="bar">|</span> <span class="t">S ,</span> D P</span><span class="sa sa-en">ddare <span class="bar">|</span> kāṇuve</span></div></div><div class="av"><span class="sw">ದಾ <span class="bar">|</span> ಪ ಗ <span class="bar">|</span> <span class="t">ಸಾ</span></span><span class="sa">ಸ್ವರ್ಗವ <span class="bar">|</span> ನೀ</span><div class="en-block"><span class="sw sw-en">D , <span class="bar">|</span> P G <span class="bar">|</span> <span class="t">S ,</span></span><span class="sa sa-en">svargava <span class="bar">|</span> nī</span></div></div><div class="av"><span class="sw">ದ ಪ <span class="bar">|</span> ಗ ರಿ <span class="bar">|</span> ಸಾ</span><span class="sa">ಧ ರೆ <span class="bar">|</span> ಯೊಳ <span class="bar">|</span> ಗೆ</span><div class="en-block"><span class="sw sw-en">D P <span class="bar">|</span> G R <span class="bar">|</span> S ,</span><span class="sa sa-en">dha re <span class="bar">|</span> yoḷa <span class="bar">|</span> ge</span></div></div></div>
+  <div class="lnote">‖ ೨ ‖ ಕರೆಯುತಲಿದೆ &nbsp;·&nbsp; ‖ 2 ‖ kareyutalide</div>
+  <div class="rep">(ಧ್ರುವವನ್ನು ಮತ್ತೆ ಹಾಡಬೇಕು) &nbsp;·&nbsp; (Sing the Dhruva again)</div>
+</div>
+<div class="section">
+  <div class="section-header"><span class="sh-en">Pāda 3 — Drutagati</span><span class="sh-kn">ಪಾದ ೩ — ದ್ರುತಗತಿ</span><span class="sh-raga">ರಾಗ ಮೋಹನ · Rāga Mōhana · ತಾಳ ರೂಪಕ · Rūpaka</span></div>
+  <div class="line" style="--n:2"><div class="av"><span class="sw">ಸಾ ರೀ ರೀ <span class="bar">|</span> ಗಾ ಗಾ ಗಾ <span class="bar">|</span> ಪಾ ಪಾ ಪಾ</span><span class="sa">ವೇ ಣು ವಿ <span class="bar">|</span> ನೋದನ <span class="bar">|</span> ಕೃ ಷ್ಣ ನ</span><div class="en-block"><span class="sw sw-en">S , R , R , <span class="bar">|</span> G , G , G , <span class="bar">|</span> P , P , P ,</span><span class="sa sa-en">vē ṇu vi <span class="bar">|</span> nōdana <span class="bar">|</span> kṛ ṣṇa na</span></div></div><div class="av"><span class="sw">ದಾ ದಾ ದಾ <span class="bar">|</span> <span class="t">ಸಾ</span> <span class="t">ಸಾ</span> ದಾ <span class="bar">|</span> <span class="t">ಗ</span> <span class="t">ರಿ</span> <span class="t">ಗಾ</span></span><span class="sa">ಗಾ ನ ವ <span class="bar">|</span> ಕೇ ಳೆ ಲೆ <span class="bar">|</span> ಚದುರೆ</span><div class="en-block"><span class="sw sw-en">D , D , D , <span class="bar">|</span> <span class="t">S ,</span> <span class="t">S ,</span> D , <span class="bar">|</span> <span class="t">G</span> <span class="t">R</span> <span class="t">G ,</span></span><span class="sa sa-en">gā na va <span class="bar">|</span> kē ḷe le <span class="bar">|</span> cadure</span></div></div></div>
+  <div class="line" style="--n:2"><div class="av"><span class="sw">ಪಾ ಪಾ ಪಾ <span class="bar">|</span> <span class="t">ರೀ</span> <span class="t">ರೀ</span> <span class="t">ರೀ</span> <span class="bar">|</span> <span class="t">ಸಾ</span> <span class="t">ಸಾ</span> <span class="t">ಸಾ</span></span><span class="sa">ಹು ಣ್ಣಿ ಮೆ <span class="bar">|</span> ಸಂಜೆಯ <span class="bar">|</span> ವೇ ಳೆ ಗೆ</span><div class="en-block"><span class="sw sw-en">P , P , P , <span class="bar">|</span> <span class="t">R ,</span> <span class="t">R ,</span> <span class="t">R ,</span> <span class="bar">|</span> <span class="t">S ,</span> <span class="t">S ,</span> <span class="t">S ,</span></span><span class="sa sa-en">hu ṇṇi me <span class="bar">|</span> saṃjeya <span class="bar">|</span> vē ḷe ge</span></div></div><div class="av"><span class="sw">ದಾ ದಾ ದಾ <span class="bar">|</span> <span class="t">ಸಾ</span> ದಾ ಪಾ <span class="bar">|</span> ಗ ರಿ ಗಾ</span><span class="sa">ಹ ಬ್ಬಿ ಸಿ <span class="bar">|</span> ಪ್ರೇ ಮ ವ <span class="bar">|</span> ನಿ ಳೆ ಗೆ</span><div class="en-block"><span class="sw sw-en">D , D , D , <span class="bar">|</span> <span class="t">S ,</span> D , P , <span class="bar">|</span> G R G ,</span><span class="sa sa-en">ha bbi si <span class="bar">|</span> prē ma va <span class="bar">|</span> ni ḷe ge</span></div></div></div>
+  <div class="line" style="--n:4"><div class="av"><span class="sw">ರಿ ಗ <span class="bar">|</span> ದ ಪ ಗ ರಿ</span><div class="en-block"><span class="sw sw-en">R G <span class="bar">|</span> D P G R</span></div></div><div class="av"><span class="sw">ಪಾ - <span class="bar">|</span> ದ ಪ <span class="t">ಸ</span> ದ</span><div class="en-block"><span class="sw sw-en">P , - <span class="bar">|</span> D P <span class="t">S</span> D</span></div></div><div class="av"><span class="sw"><span class="t">ಗ</span> <span class="t">ರಿ</span> <span class="bar">|</span> <span class="t">ಸಾ</span> - <span class="t">ರಿ</span> ದ</span><div class="en-block"><span class="sw sw-en"><span class="t">G</span> <span class="t">R</span> <span class="bar">|</span> <span class="t">S ,</span> - <span class="t">R</span> D</span></div></div><div class="av"><span class="sw">, <span class="t">ಸಾ</span> <span class="bar">|</span> , ಪಾ , ದ</span><div class="en-block"><span class="sw sw-en">, <span class="t">S ,</span> <span class="bar">|</span> , P , , D</span></div></div></div>
+  <div class="lnote">(ಪ್ರಯೋಗ) &nbsp;·&nbsp; (Prayoga)</div>
+  <div class="line" style="--n:3"><div class="av"><span class="sw"><span class="t">ಗಾ</span> <span class="t">ರೀ</span> <span class="bar">|</span> <span class="t">ಸಾ</span> ದಾ <span class="bar">|</span> ದಾ ದಾ</span><span class="sa">ಹೆ ಣ್ಣು <span class="bar">|</span> ಗ ಳೆ <span class="bar">|</span> ಲ್ಲ ರು</span><div class="en-block"><span class="sw sw-en"><span class="t">G ,</span> <span class="t">R ,</span> <span class="bar">|</span> <span class="t">S ,</span> D , <span class="bar">|</span> D , D ,</span><span class="sa sa-en">he ṇṇu <span class="bar">|</span> ga ḷe <span class="bar">|</span> lla ru</span></div></div><div class="av"><span class="sw"><span class="t">ರೀ</span> <span class="t">ಸಾ</span> <span class="bar">|</span> ದಾ ಪಾ <span class="bar">|</span> ಪಾ ಪಾ</span><span class="sa">ಗೋ ಕು <span class="bar">|</span> ಲ ಗೊ <span class="bar">|</span> ಲ್ಲ ನ</span><div class="en-block"><span class="sw sw-en"><span class="t">R ,</span> <span class="t">S ,</span> <span class="bar">|</span> D , P , <span class="bar">|</span> P , P ,</span><span class="sa sa-en">gō ku <span class="bar">|</span> la go <span class="bar">|</span> lla na</span></div></div><div class="av"><span class="sw">ದಾ ಪಾ <span class="bar">|</span> ಗ ರಿ ರೀ <span class="bar">|</span> ಸಾ , ,</span><span class="sa">ನಿ ಟ್ಟು <span class="bar">|</span> ಮ ನ ದ <span class="bar">|</span> ಲೆ</span><div class="en-block"><span class="sw sw-en">D , P , <span class="bar">|</span> G R R , <span class="bar">|</span> S , , ,</span><span class="sa sa-en">ni ṭṭu <span class="bar">|</span> ma na da <span class="bar">|</span> le</span></div></div></div>
+  <div class="lnote">‖ ಕರೆಯುತಲಿದೆ ‖ &nbsp;·&nbsp; ‖ kareyutalide ‖</div>
+  <div class="rep">(ಧ್ರುವವನ್ನು ಮತ್ತೆ ಹಾಡಬೇಕು) &nbsp;·&nbsp; (Sing the Dhruva again)</div>
+</div>
+<div class="section">
+  <div class="section-header"><span class="sh-en">Ābhoga</span><span class="sh-kn">ಆಭೋಗ</span><span class="sh-raga">ರಾಗ ಮೋಹನ · Rāga Mōhana · ತಾಳ ರೂಪಕ · Rūpaka</span></div>
+  <div class="line" style="--n:5"><div class="av"><span class="sw">ಸಾ ರೀ ದ ಪ</span><span class="sa">ಕೌ ಶಿ ಕೇ -</span><div class="en-block"><span class="sw sw-en">S , R , D P</span><span class="sa sa-en">kau śi kē -</span></div></div><div class="av"><span class="sw">ಗ ರಿ - ಪಾ ದಾ</span><span class="sa">ಶನು ಕಾಂತಿ -</span><div class="en-block"><span class="sw sw-en">G R - P , D ,</span><span class="sa sa-en">śanu kāṃti -</span></div></div><div class="av"><span class="sw"><span class="t">ಸ</span> ದ ಪ ಗ <span class="t">ಸಾ</span></span><span class="sa">ರೂ - ಪನು ನಿಂ</span><div class="en-block"><span class="sw sw-en"><span class="t">S</span> D P G <span class="t">S ,</span></span><span class="sa sa-en">rū - panu niṃ</span></div></div><div class="av"><span class="sw">ದ ಪ ಗಾ <span class="t">ರಿ</span> <span class="t">ಸ</span></span><span class="sa">ದಿರಲಾ ಯಮು</span><div class="en-block"><span class="sw sw-en">D P G , <span class="t">R</span> <span class="t">S</span></span><span class="sa sa-en">diralā yamu</span></div></div><div class="av"><span class="sw">ದ ಪ ಗ ರಿ ಸ ರಿ</span><span class="sa">ನೆಯ ದ ಡದಲಿ</span><div class="en-block"><span class="sw sw-en">D P G R S R</span><span class="sa sa-en">neya da ḍadali</span></div></div></div>
+  <div class="lnote">‖ ಕರೆಯುತಲಿದೆ ‖ &nbsp;·&nbsp; ‖ kareyutalide ‖</div>
+  <div class="rep">(ಧ್ರುವವನ್ನು ಮತ್ತೆ ಹಾಡಬೇಕು) &nbsp;·&nbsp; (Sing the Dhruva again)</div>
+</div>
+
+</body>
+</html>
